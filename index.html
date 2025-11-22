@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday — ntenthui nbung</title>
+<style>
+  :root{--pink:#ff6eb4;--muted:#6b5a66}
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;background:linear-gradient(#fff7fb,#fff);color:#222}
+  .wrap{max-width:980px;margin:18px auto;padding:14px}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .logo{font-weight:700;color:var(--pink);font-size:20px}
+  .nav{display:flex;gap:8px}
+  .btn{background:transparent;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--muted);font-weight:700}
+  .btn.active{color:var(--pink);background:rgba(255,110,180,0.08)}
+  .card{background:#fff;border-radius:12px;padding:14px;margin-top:12px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+  .title{color:var(--pink);font-size:26px;margin:0}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+  .polaroid{background:#fff;padding:8px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.06);text-align:center}
+  .polaroid img{width:100%;height:160px;object-fit:cover;border-radius:6px}
+  .caption{color:#444;margin-top:8px;font-size:13px}
+  .envelope{width:170px;height:110px;background:linear-gradient(180deg,#fff,#ffeef8);border-radius:10px;position:relative;cursor:pointer;overflow:hidden}
+  .flap{position:absolute;left:0;right:0;top:0;height:48px;background:linear-gradient(180deg,#ffd6ee,#ffb6d7);transform-origin:top;transition:transform .45s}
+  .letter{position:absolute;left:8px;right:8px;top:44px;bottom:8px;background:#fff;padding:10px;border-radius:6px;opacity:0;transform:translateY(12px);transition:all .45s;white-space:pre-wrap;line-height:1.35;font-size:14px;color:#333}
+  .envelope.open .flap{transform:rotateX(180deg) translateY(-8px)}.envelope.open .letter{opacity:1;transform:translateY(0)}
+  #confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+  .game{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .heart{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffd0ea,#ff6eb4);cursor:pointer;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,0.12)}
+  .footer{text-align:center;margin-top:18px;color:var(--muted)}
+  @media (max-width:700px){ .title{font-size:20px} .polaroid img{height:120px} }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="head">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo">Happy Birthday</div>
+      <div style="color:var(--muted)">for <strong>ntenthui nbung</strong></div>
+    </div>
+    <div class="nav">
+      <button class="btn active" data-page="home">Home</button>
+      <button class="btn" data-page="gallery">Gallery</button>
+      <button class="btn" data-page="letter">Letter</button>
+      <button class="btn" data-page="final">Final</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <section id="home" class="card">
+    <h1 class="title">A little showcase of gratitude for blessing us with your presence</h1>
+    <p style="color:var(--muted);margin-top:8px">Happy birthday, <strong>ntenthui nbung</strong>. Tap Celebrate for confetti and open the envelope for a surprise.</p>
+    <div style="display:flex;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap">
+      <button id="celebrate" class="btn" style="background:var(--pink);color:#fff;padding:10px 14px;border-radius:10px">Celebrate 🎉</button>
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter" id="letter">
+She presents herself first as distant, composed in a quiet frost —
+a fortress of calm and calculated restraint.
+Yet behind such tempered walls resides a tenderness
+that few are ever privileged to witness: a sanctuary of comfort so rare
+that its absence leaves the world colder.
+        </div>
+      </div>
+      <!-- Audio control (optional file: music.mp3) -->
+      <div id="audioBox" style="margin-left:auto">
+        <audio id="bgm" src="music.mp3" preload="metadata"></audio>
+        <button id="playBtn" class="btn">Play music</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="card" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800">Gallery</div>
+      <div style="color:var(--muted)">Polaroid scrapbook</div>
+    </div>
+    <div class="gallery" id="grid">
+      <!-- images inserted by JS -->
+    </div>
+  </section>
+
+  <!-- LETTER / GAME -->
+  <section id="letter" class="card" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:800">A Portrait of Paradox</div>
+      <div style="color:var(--muted)">A reflective tribute</div>
+    </div>
+    <div style="margin-top:12px;background:#fffaf6;padding:12px;border-radius:8px;white-space:pre-wrap;line-height:1.35" id="fullPoem">
+She presents herself first as distant, composed in a quiet frost —
+a fortress of calm and calculated restraint.
+Yet behind such tempered walls resides a tenderness
+that few are ever privileged to witness: a sanctuary of comfort so rare
+that its absence leaves the world colder.
+
+Her humor arrives unannounced — sharp, chaotic, delightfully disarming.
+Though short in stature, she alters the atmosphere of every room she enters.
+Her glasses frame her expression with subtle elegance,
+granting intellect the shape of beauty and beauty the posture of intellect.
+    </div>
+
+    <div style="margin-top:12px" class="card">
+      <div style="font-weight:800">Pop the Hearts (mini-game)</div>
+      <div id="game" class="game"></div>
+      <div style="margin-top:8px">
+        <button id="reset" class="btn" style="background:var(--pink);color:#fff">Restart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="final" class="card" style="display:none">
+    <h2 style="margin:0">Happy birthday to my real life Tony Tony Chopper.</h2>
+    <p style="color:var(--muted);margin-top:10px">23 November</p>
+  </section>
+
+  <div class="footer">Made with Kuromi vibes & lots of love ✨</div>
+</div>
+
+<script>
+/* ---------- Config ---------- */
+// filenames expected: 1.jpg ... 7.jpg (in the same folder)
+const captions = [
+  "you'll always be my favourite drug",
+  "cant handle all the cuteness",
+  "woah woah have a look now",
+  "too dreamy to be real",
+  "memories and mountain days",
+  "snuggle moments",
+  "puppy love"
+];
+const IMG_COUNT = 7;
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const page = b.dataset.page;
+    document.querySelectorAll('section').forEach(s=>s.style.display='none');
+    document.getElementById(page).style.display='block';
+  });
+});
+
+/* ---------- Envelope ---------- */
+document.getElementById('envelope').addEventListener('click', ()=>{
+  document.getElementById('envelope').classList.toggle('open');
+});
+
+/* ---------- Confetti ---------- */
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
+window.addEventListener('resize', ()=>{W = canvas.width = innerWidth; H = canvas.height = innerHeight;});
+let parts = [];
+function spawnConfetti(n=100){
+  for(let i=0;i<n;i++){
+    parts.push({
+      x: Math.random()*W, y: -10-Math.random()*H,
+      vx: (Math.random()-0.5)*4, vy: 2+Math.random()*4, s: 6+Math.random()*12, a: Math.random()*360
+    });
+  }
+  run();
+}
+function run(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<parts.length;i++){
+    const p = parts[i];
+    p.x += p.vx; p.y += p.vy; p.a += 6;
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.a*Math.PI/180);
+    ctx.fillStyle = 'hsl(' + (Math.floor(p.a)%360) + ',80%,65%)';
+    ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6);
+    ctx.restore();
+  }
+  for(let i=parts.length-1;i>=0;i--) if(parts[i].y > H+30) parts.splice(i,1);
+  if(parts.length>0) requestAnimationFrame(run);
+}
+document.getElementById('celebrate').addEventListener('click', ()=>spawnConfetti(140));
+
+/* ---------- Mini-game ---------- */
+function makeHearts(n){
+  const g = document.getElementById('game'); g.innerHTML = '';
+  for(let i=0;i<n;i++){
+    const h = document.createElement('div'); h.className='heart'; h.textContent='❤';
+    h.addEventListener('click', ()=>{
+      h.style.transform='scale(0.1)'; h.style.opacity='0';
+      setTimeout(()=>{ h.remove(); check(); }, 260);
+    });
+    g.appendChild(h);
+  }
+}
+function check(){ if(document.getElementById('game').children.length===0) alert("You popped them all! 🎉 She is loved."); }
+document.getElementById('reset').addEventListener('click', ()=>makeHearts(12));
+makeHearts(12);
+
+/* ---------- Gallery build ---------- */
+const grid = document.getElementById('grid');
+for(let i=1;i<=IMG_COUNT;i++){
+  const div = document.createElement('div'); div.className='polaroid';
+  const a = document.createElement('a'); a.href = i + '.jpg'; a.target='_blank';
+  const img = document.createElement('img'); img.src = i + '.jpg'; img.alt = 'photo ' + i;
+  a.appendChild(img);
+  div.appendChild(a);
+  const cap = document.createElement('div'); cap.className='caption'; cap.textContent = captions[i-1] || '';
+  div.appendChild(cap);
+  grid.appendChild(div);
+}
+
+/* ---------- Audio control (optional) ---------- */
+const audio = document.getElementById('bgm');
+const playBtn = document.getElementById('playBtn');
+if(!audio || !audio.src){ playBtn.style.display='none'; } else {
+  let playing=false;
+  playBtn.addEventListener('click', ()=>{
+    if(!playing){ audio.play().catch(()=>{}); playBtn.textContent='Pause music'; playing=true; }
+    else { audio.pause(); playBtn.textContent='Play music'; playing=false; }
+  });
+}
+
+/* ---------- Lightbox quick open on tap (mobile) ---------- */
+document.addEventListener('click', function(e){
+  if(e.target.tagName === 'IMG'){
+    const w = window.open('');
+    w.document.write('<img src="'+e.target.src+'" style="max-width:100%;height:auto">');
+  }
+});
+</script>
+</body>
+  </html>
